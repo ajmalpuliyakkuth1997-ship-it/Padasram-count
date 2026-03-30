@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PADASARAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep:    #020d1f;
+    --ocean-dark:    #041a33;
+    --ocean-mid:     #063155;
+    --ocean-blue:    #0a4a7c;
+    --ocean-bright:  #0e6eb8;
+    --ocean-teal:    #0a9ea6;
+    --ocean-cyan:    #00d4ff;
+    --ocean-foam:    #b8f0ff;
+    --gold:          #f0c040;
+    --gold-light:    #ffd966;
+    --gold-dark:     #c8960a;
+    --text-main:     #0a1a2e;
+    --text-dark:     #041020;
+    --text-mid:      #0d2444;
+    --header-bg:     #041a33;
+    --row-bg:        #e8f6fd;
+    --row-alt:       #cce9f7;
+    --row-total:     #003366;
+    --border:        #0a6090;
+    --shadow-glow:   0 0 20px rgba(0,212,255,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: linear-gradient(160deg, var(--ocean-deep) 0%, var(--ocean-dark) 40%, #041e3a 100%);
+    min-height: 100vh;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* ─── ANIMATED BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 80%, rgba(10,158,166,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(14,110,184,0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .waves {
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 80px;
+    z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .wave { position: absolute; bottom: 0; width: 200%; height: 80px; }
+  .wave svg { width: 100%; height: 100%; }
+  .wave1 { animation: waveMove 8s linear infinite; opacity: 0.12; }
+  .wave2 { animation: waveMove 12s linear infinite reverse; opacity: 0.08; bottom: 5px; }
+  @keyframes waveMove { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ─── HEADER ─── */
+  .header {
+    position: relative; z-index: 10;
+    padding: 20px 16px 14px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(4,26,51,0.98) 0%, rgba(4,26,51,0.85) 100%);
+    border-bottom: 2px solid rgba(0,212,255,0.3);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 1px 0 rgba(0,212,255,0.15);
+  }
+
+  .header-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(26px, 7vw, 38px);
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    background: linear-gradient(90deg, #00c6ff 0%, #b8f0ff 40%, #00d4ff 60%, #7ad4f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 12px rgba(0,212,255,0.6));
+    animation: titlePulse 3s ease-in-out infinite;
+  }
+  @keyframes titlePulse {
+    0%,100%{filter:drop-shadow(0 0 10px rgba(0,212,255,0.5))}
+    50%{filter:drop-shadow(0 0 20px rgba(0,212,255,0.9))}
+  }
+
+  .by-line {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(240,192,64,0.7), 0 0 20px rgba(240,192,64,0.3);
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CLOCK ─── */
+  .clock-wrap {
+    margin: 10px auto 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(10,74,124,0.6), rgba(6,49,85,0.8));
+    border: 1px solid rgba(0,212,255,0.35);
+    border-radius: 14px;
+    padding: 8px 18px;
+    box-shadow: 0 0 20px rgba(0,212,255,0.2), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .clock-time {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(18px, 5vw, 26px);
+    font-weight: 700;
+    color: var(--ocean-cyan);
+    text-shadow: 0 0 10px rgba(0,212,255,0.8);
+    letter-spacing: 0.06em;
+  }
+  .clock-ampm {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-shadow: 0 0 8px rgba(240,192,64,0.6);
+    align-self: flex-end;
+    margin-bottom: 2px;
+  }
+  .clock-dot {
+    animation: blink 1s step-end infinite;
+    color: var(--ocean-cyan);
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─── MAIN CONTENT ─── */
+  .main { position: relative; z-index: 5; padding: 14px 12px 90px; }
+
+  /* ─── ACTION BAR ─── */
+  .action-bar {
+    display: flex; gap: 8px; margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1; min-width: 80px;
+    padding: 10px 8px;
+    border: none; border-radius: 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    position: relative; overflow: hidden;
+  }
+  .btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.1);
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .btn:active::after { opacity: 1; }
+
+  .btn-add {
+    background: linear-gradient(135deg, #0e6eb8, #0a9ea6);
+    color: #fff; box-shadow: 0 3px 15px rgba(10,158,166,0.4);
+    border: 1px solid rgba(0,212,255,0.3);
+  }
+  .btn-save {
+    background: linear-gradient(135deg, #1a7a2e, #2ecc71);
+    color: #fff; box-shadow: 0 3px 15px rgba(46,204,113,0.35);
+    border: 1px solid rgba(46,204,113,0.3);
+  }
+  .btn-delete {
+    background: linear-gradient(135deg, #7a1a1a, #c0392b);
+    color: #fff; box-shadow: 0 3px 15px rgba(192,57,43,0.35);
+    border: 1px solid rgba(192,57,43,0.3);
+  }
+  .btn:active { transform: scale(0.96); }
+
+  /* ─── TABLE WRAPPER ─── */
+  .table-container {
+    background: rgba(4,26,51,0.6);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), var(--shadow-glow);
+    backdrop-filter: blur(10px);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-scroll::-webkit-scrollbar { height: 5px; }
+  .table-scroll::-webkit-scrollbar-track { background: rgba(4,26,51,0.5); }
+  .table-scroll::-webkit-scrollbar-thumb { background: var(--ocean-bright); border-radius: 4px; }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  /* ─── TABLE HEADER ROW (dates) ─── */
+  thead th {
+    padding: 10px 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    border-bottom: 2px solid rgba(0,212,255,0.4);
+    position: relative;
+  }
+
+  thead th:first-child {
+    background: linear-gradient(135deg, #020d1f, #041a33);
+    color: var(--ocean-cyan);
+    text-transform: uppercase;
+    font-size: 12px;
+    position: sticky; left: 0; z-index: 20;
+    min-width: 90px;
+    border-right: 2px solid rgba(0,212,255,0.3);
+  }
+
+  thead th.date-col {
+    background: linear-gradient(135deg, #041e3a, #063155);
+    color: var(--ocean-foam);
+    text-align: center;
+    min-width: 72px;
+    font-size: 12px;
+    border-right: 1px solid rgba(0,212,255,0.15);
+  }
+  thead th.date-col .date-day {
+    display: block; font-size: 18px; font-weight: 700;
+    color: var(--ocean-cyan);
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(0,212,255,0.5);
+  }
+  thead th.date-col .date-rest {
+    display: block; font-size: 10px; color: rgba(184,240,255,0.7);
+    margin-top: 2px;
+  }
+  thead th.date-col .delete-date-btn {
+    display: block; margin: 5px auto 0;
+    background: rgba(192,57,43,0.25);
+    color: #ff7b6b;
+    border: 1px solid rgba(192,57,43,0.4);
+    border-radius: 6px;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 6px; cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  thead th.date-col .delete-date-btn:active { background: rgba(192,57,43,0.6); transform: scale(0.95); }
+
+  /* ─── TABLE BODY ─── */
+  tbody tr { transition: background 0.15s; }
+
+  tbody tr:nth-child(even) td { background: rgba(10,74,124,0.12); }
+  tbody tr:nth-child(odd)  td { background: rgba(4,26,51,0.12); }
+  tbody tr:active td       { background: rgba(0,212,255,0.1); }
+
+  tbody td {
+    padding: 9px 8px;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+    border-right: 1px solid rgba(0,212,255,0.08);
+    min-width: 72px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  /* Section label (first col) */
+  tbody td:first-child {
+    background: linear-gradient(90deg, #041a33, #052640) !important;
+    color: var(--ocean-foam) !important;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    position: sticky; left: 0; z-index: 10;
+    border-right: 2px solid rgba(0,212,255,0.3);
+    white-space: nowrap;
+    padding: 9px 12px;
+    text-align: left;
+  }
+
+  /* TOTAL row */
+  tbody tr.total-row td {
+    background: linear-gradient(90deg, #041a33, #052a4a) !important;
+    color: var(--gold) !important;
+    font-family: 'Orbitron', monospace !important;
+    font-size: 14px !important; font-weight: 700 !important;
+    letter-spacing: 0.05em;
+    border-top: 2px solid rgba(240,192,64,0.4) !important;
+    text-shadow: 0 0 8px rgba(240,192,64,0.4);
+  }
+  tbody tr.total-row td:first-child {
+    color: var(--gold) !important;
+    background: linear-gradient(90deg, #020d1f, #041a33) !important;
+    font-family: 'Cinzel', serif !important;
+    font-size: 13px !important;
+    letter-spacing: 0.1em;
+  }
+
+  /* Editable cells */
+  td.editable {
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  td.editable:active { background: rgba(0,212,255,0.15) !important; }
+  td.editable input {
+    width: 60px;
+    background: rgba(10,74,124,0.5);
+    border: 1.5px solid var(--ocean-cyan);
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; font-weight: 600;
+    text-align: center; padding: 2px 4px;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0,212,255,0.3);
+  }
+
+  /* ─── MODAL (Add Date) ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(2,13,31,0.85); backdrop-filter: blur(8px);
+    align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .modal-sheet {
+    width: 100%; max-width: 480px;
+    background: linear-gradient(160deg, #041a33, #063155);
+    border-radius: 24px 24px 0 0;
+    border: 1px solid rgba(0,212,255,0.3);
+    border-bottom: none;
+    padding: 24px 20px 36px;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.6), 0 -1px 0 rgba(0,212,255,0.2);
+    animation: slideUp 0.3s cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: rgba(0,212,255,0.3); border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--ocean-cyan);
+    text-align: center; margin-bottom: 20px;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 10px rgba(0,212,255,0.4);
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px; font-weight: 700;
+    color: rgba(184,240,255,0.7);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .date-input-wrap { margin-bottom: 16px; }
+  .date-input-wrap input[type="date"] {
+    width: 100%; padding: 12px 16px;
+    background: rgba(10,74,124,0.35);
+    border: 1.5px solid rgba(0,212,255,0.35);
+    border-radius: 12px;
+    color: var(--ocean-foam);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; font-weight: 600;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .date-input-wrap input[type="date"]:focus {
+    border-color: var(--ocean-cyan);
+    box-shadow: 0 0 12px rgba(0,212,255,0.25);
+  }
+
+  .grid-inputs {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 20px;
+  }
+  .field-wrap label {
+    display: block; font-size: 11px; font-weight: 700;
+    color: rgba(184,240,255,0.6);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .field-wrap input[type="number"] {
+    width: 100%; padding: 10px 12px;
+    background: rgba(10,74,124,0.3);
+    border: 1.5px solid rgba(0,212,255,0.25);
+    border-radius: 10px;
+    color: var(--ocean-foam);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; font-weight: 600;
+    outline: none; -webkit-appearance: none;
+    text-align: center;
+  }
+  .field-wrap input[type="number"]:focus {
+    border-color: var(--ocean-cyan);
+    box-shadow: 0 0 10px rgba(0,212,255,0.2);
+  }
+  .field-wrap input[type="number"]::placeholder { color: rgba(184,240,255,0.3); }
+
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions .btn { flex: 1; padding: 14px; font-size: 15px; border-radius: 14px; }
+  .btn-cancel {
+    background: rgba(10,74,124,0.3);
+    color: var(--ocean-foam);
+    border: 1.5px solid rgba(0,212,255,0.25) !important;
+    box-shadow: none;
+  }
+  #confirmDelBtn {
+    background: linear-gradient(135deg, #7a1a1a, #c0392b);
+    color: #fff;
+    box-shadow: 0 3px 15px rgba(192,57,43,0.35);
+    border: 1px solid rgba(192,57,43,0.3) !important;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #041a33, #063155);
+    color: var(--ocean-cyan);
+    border: 1px solid rgba(0,212,255,0.4);
+    border-radius: 14px; padding: 12px 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 20px rgba(0,212,255,0.2);
+    z-index: 200; opacity: 0;
+    transition: all 0.3s cubic-bezier(.16,1,.3,1);
+    pointer-events: none; white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    text-align: center; padding: 50px 20px;
+    color: rgba(184,240,255,0.4);
+    font-size: 15px; letter-spacing: 0.05em;
+  }
+  .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+
+  /* ─── COLUMN COUNTER ─── */
+  .col-count {
+    text-align: right; margin-bottom: 8px;
+    font-size: 12px; font-weight: 600;
+    color: rgba(0,212,255,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SECTION LABELS COLORING ─── */
+  .lbl-row1 { color: #7dd3fc !important; }
+  .lbl-row2 { color: #86efac !important; }
+  .lbl-row3 { color: #fca5a5 !important; }
+  .lbl-box  { color: #c4b5fd !important; }
+  .lbl-wb   { color: #fdba74 !important; }
+  .lbl-odr  { color: #6ee7b7 !important; }
+  .lbl-hall { color: #f9a8d4 !important; }
+  .lbl-mrg  { color: #a5f3fc !important; }
+  .lbl-sale { color: #fde68a !important; }
+  .lbl-tray { color: #d9f99d !important; }
+</style>
+</head>
+<body>
+
+<div class="waves">
+  <div class="wave wave1">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1440,40 1440,40 L1440,80 L0,80 Z" fill="rgba(0,212,255,1)"/>
+    </svg>
+  </div>
+  <div class="wave wave2">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C240,20 480,80 720,40 C960,0 1200,60 1440,40 L1440,80 L0,80 Z" fill="rgba(10,158,166,1)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-title">PADASARAM</div>
+  <div class="by-line">✦ by Ajmal ✦</div>
+  <div style="display:flex;justify-content:center;margin-top:10px;">
+    <div class="clock-wrap">
+      <div class="clock-time" id="clockTime">12<span class="clock-dot">:</span>00<span class="clock-dot">:</span>00</div>
+      <div class="clock-ampm" id="clockAmpm">AM</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="action-bar">
+    <button class="btn btn-add" onclick="openModal()">
+      <span style="font-size:16px">＋</span> Add Date
+    </button>
+    <button class="btn btn-save" onclick="saveData()">
+      <span style="font-size:16px">💾</span> Save
+    </button>
+  </div>
+
+  <div class="col-count" id="colCount"></div>
+
+  <div class="table-container">
+    <div class="table-scroll" id="tableScroll">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- ADD DATE MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add New Date</div>
+
+    <div class="date-input-wrap">
+      <span class="form-label">Date</span>
+      <input type="date" id="newDate">
+    </div>
+
+    <span class="form-label">Enter Values</span>
+    <div class="grid-inputs">
+      <div class="field-wrap"><label>ROW 1</label><input type="number" id="f_row1" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>ROW 2</label><input type="number" id="f_row2" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>ROW 3</label><input type="number" id="f_row3" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>BOX</label><input type="number" id="f_box" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>WB</label><input type="number" id="f_wb" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>ODR</label><input type="number" id="f_odr" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>HALL</label><input type="number" id="f_hall" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>MRG</label><input type="number" id="f_mrg" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>SALE</label><input type="number" id="f_sale" min="0" placeholder="0"></div>
+      <div class="field-wrap"><label>TRAY</label><input type="number" id="f_tray" min="0" placeholder="0"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-add" onclick="addDate()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-sheet" style="padding:28px 20px 36px;">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="confirmMsg" style="font-size:16px;margin-bottom:24px;color:#fff;">Are you sure?</div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="confirmResolve(false)">Cancel</button>
+      <button class="btn btn-delete" id="confirmDelBtn" onclick="confirmResolve(true)">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── SECTIONS DEFINITION ───
+const SECTIONS = [
+  { key: 'row1', label: 'ROW 1',  cls: 'lbl-row1' },
+  { key: 'row2', label: 'ROW 2',  cls: 'lbl-row2' },
+  { key: 'row3', label: 'ROW 3',  cls: 'lbl-row3' },
+  { key: 'box',  label: 'BOX',    cls: 'lbl-box'  },
+  { key: 'wb',   label: 'WB',     cls: 'lbl-wb'   },
+  { key: 'odr',  label: 'ODR',    cls: 'lbl-odr'  },
+  { key: 'hall', label: 'HALL',   cls: 'lbl-hall' },
+  { key: 'mrg',  label: 'MRG',    cls: 'lbl-mrg'  },
+  { key: 'sale', label: 'SALE',   cls: 'lbl-sale' },
+  { key: 'tray', label: 'TRAY',   cls: 'lbl-tray' },
+];
+
+const BASE = 330;
+
+// ─── INITIAL DATA FROM EXCEL ───
+const INITIAL_DATA = [
+  { date: '2026-03-12', row1:19, row2:2,  row3:14, box:20, wb:1, odr:1, hall:null, mrg:2, sale:null, tray:null },
+  { date: '2026-03-13', row1:19, row2:3,  row3:18, box:20, wb:1, odr:1, hall:null, mrg:2, sale:null, tray:null },
+  { date: '2026-03-14', row1:19, row2:3,  row3:19, box:20, wb:1, odr:1, hall:null, mrg:2, sale:null, tray:null },
+  { date: '2026-03-15', row1:20, row2:4,  row3:12, box:11, wb:1, odr:1, hall:null, mrg:2, sale:null, tray:null },
+  { date: '2026-03-18', row1:20, row2:5,  row3:12, box:11, wb:1, odr:1, hall:null, mrg:2, sale:null, tray:null },
+  { date: '2026-03-23', row1:20, row2:5,  row3:16, box:11, wb:1, odr:2, hall:null, mrg:2, sale:null, tray:4   },
+  { date: '2026-03-24', row1:17, row2:6,  row3:15, box:11, wb:1, odr:1, hall:null, mrg:2, sale:null, tray:null },
+  { date: '2026-03-26', row1:17, row2:5,  row3:17, box:11, wb:1, odr:1, hall:null, mrg:1, sale:1,    tray:null },
+  { date: '2026-03-27', row1:17, row2:5,  row3:17, box:11, wb:1, odr:1, hall:null, mrg:1, sale:null, tray:2   },
+  { date: '2026-03-28', row1:18, row2:6,  row3:20, box:11, wb:1, odr:1, hall:null, mrg:1, sale:null, tray:2   },
+];
+
+// ─── STATE ───
+let data = [];
+
+function loadData() {
+  const saved = localStorage.getItem('pds_ocean_v1');
+  if (saved) {
+    try { data = JSON.parse(saved); } catch(e) { data = [...INITIAL_DATA]; }
+  } else {
+    data = [...INITIAL_DATA];
+  }
+  // sort by date
+  data.sort((a,b) => a.date.localeCompare(b.date));
+}
+
+function saveData() {
+  localStorage.setItem('pds_ocean_v1', JSON.stringify(data));
+  showToast('✔ Saved to device!');
+}
+
+// ─── TOTAL FORMULA ───
+function calcTotal(row) {
+  const r1 = row.row1 || 0, r2 = row.row2 || 0, r3 = row.row3 || 0;
+  const box = row.box||0, wb=row.wb||0, odr=row.odr||0,
+        hall=row.hall||0, mrg=row.mrg||0, sale=row.sale||0, tray=row.tray||0;
+  return BASE - (r1+r2+r3) + (box+wb+odr+hall+mrg+sale+tray);
+}
+
+// ─── RENDER TABLE ───
+function render() {
+  const scroll = document.getElementById('tableScroll');
+  const colCount = document.getElementById('colCount');
+
+  if (data.length === 0) {
+    scroll.innerHTML = `<div class="empty-state"><div class="empty-icon">🌊</div>No data yet.<br>Tap <b>Add Date</b> to begin.</div>`;
+    colCount.textContent = '';
+    return;
+  }
+
+  colCount.textContent = `${data.length} date${data.length>1?'s':''} recorded`;
+
+  let html = '<table><thead><tr>';
+
+  // First header cell: "SECTION"
+  html += `<th style="">SECTION</th>`;
+
+  // Date header cells
+  data.forEach((d, idx) => {
+    const dt = new Date(d.date + 'T00:00:00');
+    const day = dt.getDate();
+    const mon = dt.toLocaleString('en',{month:'short'}).toUpperCase();
+    const yr  = dt.getFullYear().toString().slice(2);
+    html += `<th class="date-col">
+      <span class="date-day">${String(day).padStart(2,'0')}</span>
+      <span class="date-rest">${mon} '${yr}</span>
+      <button class="delete-date-btn" onclick="deleteDate(${idx})">✕ DEL</button>
+    </th>`;
+  });
+
+  html += '</tr></thead><tbody>';
+
+  // Section rows
+  SECTIONS.forEach(sec => {
+    html += `<tr>`;
+    html += `<td class="section-label"><span class="${sec.cls}">${sec.label}</span></td>`;
+    data.forEach((d, dIdx) => {
+      const val = d[sec.key];
+      const display = (val === null || val === undefined) ? '—' : val;
+      html += `<td class="editable" onclick="editCell(this,${dIdx},'${sec.key}')">${display}</td>`;
+    });
+    html += '</tr>';
+  });
+
+  // TOTAL row
+  html += `<tr class="total-row">`;
+  html += `<td>TOTAL</td>`;
+  data.forEach(d => {
+    html += `<td>${calcTotal(d)}</td>`;
+  });
+  html += '</tr>';
+
+  html += '</tbody></table>';
+  scroll.innerHTML = html;
+
+  // Scroll to right end to show latest date
+  setTimeout(() => { scroll.scrollLeft = scroll.scrollWidth; }, 50);
+}
+
+// ─── EDIT CELL ───
+function editCell(td, dIdx, key) {
+  if (td.querySelector('input')) return; // already editing
+  const cur = data[dIdx][key];
+  const input = document.createElement('input');
+  input.type = 'number'; input.min = 0;
+  input.value = (cur === null || cur === undefined) ? '' : cur;
+  input.style.cssText = 'width:56px;background:rgba(10,74,124,0.5);border:1.5px solid #00d4ff;border-radius:6px;color:#ffffff;font-family:Rajdhani,sans-serif;font-size:15px;font-weight:600;text-align:center;padding:2px 4px;outline:none';
+
+  td.textContent = '';
+  td.appendChild(input);
+  input.focus();
+
+  const commit = () => {
+    const v = input.value.trim();
+    data[dIdx][key] = v === '' ? null : parseFloat(v);
+    render();
+  };
+  input.addEventListener('blur', commit);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+    if (e.key === 'Escape') { input.removeEventListener('blur', commit); render(); }
+  });
+}
+
+// ─── CUSTOM CONFIRM ───
+let _confirmCallback = null;
+function showConfirm(msg, cb) {
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmModal').classList.add('open');
+  _confirmCallback = cb;
+}
+function confirmResolve(result) {
+  document.getElementById('confirmModal').classList.remove('open');
+  if (_confirmCallback) { _confirmCallback(result); _confirmCallback = null; }
+}
+
+// ─── DELETE DATE COLUMN ───
+function deleteDate(idx) {
+  const dateLabel = data[idx].date;
+  showConfirm('Delete date: ' + dateLabel + '?', function(yes) {
+    if (!yes) return;
+    data.splice(idx, 1);
+    render();
+    showToast('Date removed');
+  });
+}
+
+// ─── MODAL ───
+function openModal() {
+  const today = new Date();
+  document.getElementById('newDate').value = today.toISOString().split('T')[0];
+  ['row1','row2','row3','box','wb','odr','hall','mrg','sale','tray'].forEach(k => {
+    const el = document.getElementById('f_' + k);
+    if (el) el.value = '';
+  });
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+function addDate() {
+  const dateVal = document.getElementById('newDate').value;
+  if (!dateVal) { showToast('⚠ Please select a date'); return; }
+
+  // Check duplicate
+  if (data.find(d => d.date === dateVal)) { showToast('⚠ Date already exists'); return; }
+
+  const getNum = (id) => {
+    const v = document.getElementById(id).value.trim();
+    return v === '' ? null : parseFloat(v);
+  };
+
+  const entry = {
+    date: dateVal,
+    row1: getNum('f_row1'), row2: getNum('f_row2'), row3: getNum('f_row3'),
+    box:  getNum('f_box'),  wb:   getNum('f_wb'),   odr:  getNum('f_odr'),
+    hall: getNum('f_hall'), mrg:  getNum('f_mrg'),  sale: getNum('f_sale'),
+    tray: getNum('f_tray'),
+  };
+
+  data.push(entry);
+  data.sort((a,b) => a.date.localeCompare(b.date));
+  closeModal();
+  render();
+  showToast('✔ Date added!');
+}
+
+// ─── CLOCK ───
+function updateClock() {
+  const now = new Date();
+  let h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const pad = n => String(n).padStart(2,'0');
+  const dot = `<span class="clock-dot">:</span>`;
+  document.getElementById('clockTime').innerHTML = `${pad(h)}${dot}${pad(m)}${dot}${pad(s)}`;
+  document.getElementById('clockAmpm').textContent = ampm;
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ───
+loadData();
+render();
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
